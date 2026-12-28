@@ -1,0 +1,49 @@
+@font-face{font-family:Bowlby;src:url(../fonts/bowlby.woff2) format("woff2")}
+@font-face{font-family:Figtree;src:url(../fonts/figtree.woff2) format("woff2");font-weight:300 900}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#F4F6FF;color:#12183A;font:500 16px/1.35 Figtree,sans-serif}
+h1{margin:0;font:400 22px Bowlby,sans-serif;color:#FFC93C}
+h2{margin:22px 0 4px;font-size:18px;font-weight:800}
+input,button{font:700 17px Figtree,sans-serif;color:#12183A}
+input:not([type=range]){height:50px;width:100%;min-width:0;border:1px solid #8D97C4;border-radius:10px;padding:0 14px;background:#fff}
+button{cursor:pointer}
+.btn{min-height:50px;padding:0 16px;border:0;border-radius:10px;background:#FFC93C;font-weight:800;flex-shrink:0}
+.btn.alt{background:#36407A;color:#fff}
+.btn.line2{background:transparent;border:2px solid #12183A;font-size:15px}
+.btn:disabled{opacity:.55}
+:focus-visible{outline:3px solid #0E8C7C;outline-offset:2px}
+.line{display:flex;gap:10px;align-items:center}
+.note{margin:6px 0 10px;color:#4A5380}
+.note a{color:#12183A;font-weight:800}
+
+#join{min-height:100vh;background:#12183A;color:#fff;padding:18vh 24px 24px;display:flex;flex-direction:column;gap:20px}
+#join h1{font-size:34px;margin-bottom:12px}
+#join label{display:flex;flex-direction:column;gap:6px;font-weight:700}
+#room{text-transform:uppercase;letter-spacing:.2em}
+
+#app{max-width:640px;margin:0 auto;padding-bottom:90px}
+#status{background:#B3261E;color:#fff;font-weight:700;padding:10px 20px;text-align:center}
+.top{background:#12183A;color:#fff;padding:22px 20px 20px}
+.top .line{justify-content:space-between}
+.top label{display:block;margin:12px 0 6px;font-weight:700}
+.top label.line{display:flex;margin:12px 0 0}
+.plain{background:none;border:0;color:#fff;min-height:44px;text-decoration:underline}
+.body{padding:0 20px}
+.song{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #DDE2F4}
+.song>div{flex:1;min-width:0}
+.song b{display:block;font-size:17px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.song span{color:#4A5380;font-size:15px;overflow-wrap:anywhere}
+.song img{width:80px;height:45px;object-fit:cover;border-radius:6px;background:#17466B;flex-shrink:0}
+.icon{width:46px;height:46px;border:0;border-radius:10px;background:#DDE2F4;flex-shrink:0;padding:0}
+.icon svg{display:block;margin:auto}
+#paste{padding-bottom:20px}
+#nowTitle{margin-top:12px;font-size:24px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+#nowWho{color:#C3CBF2;margin:4px 0 16px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#vol{flex:1;height:44px;accent-color:#FFC93C}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:1px solid #C5CCE8;padding-bottom:env(safe-area-inset-bottom)}
+nav button{height:64px;border:0;background:#fff;font-weight:800}
+nav .on{background:#FFC93C}
+#toast{position:fixed;left:20px;right:20px;bottom:84px;background:#12183A;color:#fff;font-weight:700;padding:14px 16px;border-radius:10px;visibility:hidden;text-align:center}
+#toast.on{visibility:visible}

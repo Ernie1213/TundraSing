@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>TundraSing</title>
+<link rel="stylesheet" href="css/tv.css">
+</head>
+<body>
+
+<section id="start" class="view">
+  <h1 class="brand big">TundraSing</h1>
+  <p>This is the TV screen. Open it on the laptop or TV.</p>
+  <button id="startBtn" class="btn">Start singing</button>
+  <a href="remote.html">Using a phone? Pick a song here</a>
+</section>
+
+<section id="stage" class="view" hidden>
+  <header>
+    <h1 class="brand">TundraSing</h1>
+    <svg class="flags" aria-hidden="true" viewBox="0 0 560 48"><path d="M0 6Q140 26 280 8T560 6" fill="none" stroke="#6F7BB8" stroke-width="2"/><path d="M30 10l34 5-20 26z" fill="#FF6B5A"/><path d="M100 16h34l-17 28z" fill="#FFC93C"/><path d="M170 16l34-3-14 28z" fill="#35C9B5"/><path d="M240 11l34-3-14 28z" fill="#F4F6FF"/><path d="M310 5l34-3-14 28z" fill="#FF6B5A"/><path d="M380 1h34l-17 28z" fill="#FFC93C"/><path d="M450 0l34 2-20 26z" fill="#35C9B5"/></svg>
+    <div class="right"><span id="clock"></span><button id="setBtn" class="small">Settings</button></div>
+  </header>
+  <main>
+    <div id="screen">
+      <div id="playerBox"><div id="player"></div></div>
+      <div id="idle">
+        <div id="idleQr" class="qr"></div>
+        <div>
+          <h2>Scan to pick a song</h2>
+          <p>Or open <b id="joinUrl"></b></p>
+          <p>Room code</p>
+          <div id="roomBig" class="num"></div>
+        </div>
+      </div>
+    </div>
+    <aside>
+      <div class="next"><h2>Next singers</h2><div id="nextList"></div></div>
+      <div class="qrcard"><div id="sideQr" class="qr"></div><div>Scan to pick your song<br><span id="roomSmall"></span></div></div>
+    </aside>
+  </main>
+  <footer>
+    <div id="nowSong"></div><div id="nowWho"></div><div id="count"></div>
+  </footer>
+</section>
+
+<section id="score" class="view" hidden>
+  <h1 id="scoreMsg"></h1>
+  <div id="scoreNum" class="num"></div>
+  <div id="scoreSong"></div>
+  <div class="bar"><div><small>Next singer</small><div id="scoreNext"></div></div><div id="scoreCount"></div></div>
+</section>
+
+<div id="toast" role="status"></div>
+<div id="numpad" hidden></div>
+
+<div id="settings" hidden>
+  <form>
+    <h2>Settings</h2>
+    <label>YouTube API key (for song search)<input id="sKey" type="password" autocomplete="off"></label>
+    <label>Host PIN (for skip, pause and queue control)<input id="sPin" type="text" inputmode="numeric" maxlength="8"></label>
+    <div class="row"><button type="button" id="sBackup" class="btn alt">Back up songbook</button><button type="button" id="sRestore" class="btn alt">Restore songbook</button></div>
+    <div class="row"><button type="button" id="sRoom" class="btn alt">New room code</button><button type="button" id="sClear" class="btn alt">Clear queue</button></div>
+    <input id="sFile" type="file" accept=".json" hidden>
+    <div class="row"><button type="submit" class="btn">Save</button><button type="button" id="sClose" class="btn alt">Close</button></div>
+  </form>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/peerjs.min.js"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/common.js"></script>
+<script src="js/tv.js"></script>
+</body>
+</html>
