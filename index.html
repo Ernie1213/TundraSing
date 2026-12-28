@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>TundraSing</title>
-<link rel="stylesheet" href="css/tv.css">
+<link rel="stylesheet" href="css/tv.css?v=2">
 </head>
 <body>
 
@@ -36,12 +36,13 @@
       </div>
     </div>
     <aside>
-      <div class="next"><h2>Next singers</h2><div id="nextList"></div></div>
+      <div class="next"><h2 id="nextHead">Next singers</h2><div id="nextList"></div></div>
       <div class="qrcard"><div id="sideQr" class="qr"></div><div>Scan to pick your song<br><span id="roomSmall"></span></div></div>
     </aside>
   </main>
   <footer>
-    <div id="nowSong"></div><div id="nowWho"></div><div id="count"></div>
+    <div id="nowSong"></div><div id="nowWho"></div><div id="nextUp"></div>
+    <button id="stopBtn" class="small stop" hidden>Stop song</button><button id="bigBtn" class="small">Full screen</button>
   </footer>
 </section>
 
@@ -70,7 +71,7 @@
 <script src="js/config.js"></script>
 <script src="js/peerjs.min.js"></script>
 <script src="js/qrcode.js"></script>
-<script src="js/common.js"></script>
-<script src="js/tv.js"></script>
+<script src="js/common.js?v=2"></script>
+<script src="js/tv.js?v=2"></script>
 </body>
 </html>

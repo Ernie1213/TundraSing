@@ -39,7 +39,11 @@
       $('nowWho').appendChild(document.createTextNode(paused ? 'Paused: ' : 'Now singing: '));
       $('nowWho').appendChild(el('b', '', now.who));
     } else ns.appendChild(el('span', 't', 'Ready for the next singer'));
-    $('count').textContent = queue.length + (queue.length === 1 ? ' song' : ' songs') + ' reserved';
+    $('nextHead').textContent = 'Next singers' + (queue.length ? ' (' + queue.length + ')' : '');
+    var up = $('nextUp'); up.textContent = '';
+    if (queue.length) { up.appendChild(document.createTextNode('Next: ')); up.appendChild(el('b', '', queue[0].who)); up.appendChild(document.createTextNode(', ' + queue[0].title)); }
+    else up.textContent = 'Room ' + room + ': reserve the next song';
+    $('stopBtn').hidden = !now;
     $('idle').hidden = !!now;
     if (scoring) $('scoreNext').textContent = queue.length ? queue[0].who + ': ' + queue[0].title : 'Reserve a song with your phone';
   }
@@ -106,6 +110,8 @@
       if (c.host) c.tries = 0;
       return send(c, { t: 'host', ok: c.host });
     }
+    // Singers can stop their own song. The host can stop any song.
+    if (m.t === 'stop') { if (now && now.q === m.q && (c.host || now.cid === c.cid)) skip(); return; }
     if (!c.host) return send(c, { t: 'host', ok: false });
     if (m.t === 'up') {
       i = queue.findIndex(function (x) { return x.q === m.q; });
@@ -174,7 +180,7 @@
     window.onYouTubeIframeAPIReady = function () {
       player = new YT.Player('player', {
         width: '100%', height: '100%',
-        playerVars: { rel: 0, playsinline: 1, origin: location.origin },
+        playerVars: { rel: 0, fs: 0, playsinline: 1, origin: location.origin },
         events: { onReady: function () { playerReady = true; player.setVolume(volume); if (!now && !scoring) playNext(); }, onStateChange: onState, onError: onError }
       });
     };
@@ -251,6 +257,23 @@
     });
   }
 
+  /* ---------- full screen with the next singer showing ---------- */
+  function browserFull() {
+    var d = document.documentElement;
+    try { var f = d.requestFullscreen && d.requestFullscreen(); if (f && f.catch) f.catch(function () {}); } catch (e) {}
+  }
+  function big(on) {
+    $('stage').classList.toggle('big', on); store.set('big', on);
+    $('bigBtn').textContent = on ? 'Exit full screen' : 'Full screen';
+    if (on && !document.fullscreenElement) browserFull();
+    if (!on && document.fullscreenElement) document.exitFullscreen().catch(function () {});
+  }
+  document.addEventListener('fullscreenchange', function () {
+    if (!document.fullscreenElement && $('stage').classList.contains('big')) big(false);
+  });
+  $('bigBtn').onclick = function () { this.blur(); big(!$('stage').classList.contains('big')); };
+  $('stopBtn').onclick = function () { this.blur(); skip(); };
+
   /* ---------- number pad, like a real videoke: type a song number, press Enter ---------- */
   var typed = '';
   document.addEventListener('keydown', function (e) {
@@ -311,8 +334,8 @@
   $('startBtn').onclick = function () {
     // The click is what lets the browser play sound.
     try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
-    var d = document.documentElement;
-    try { var f = d.requestFullscreen && d.requestFullscreen(); if (f && f.catch) f.catch(function () {}); } catch (e) {}
+    browserFull();
+    if (store.get('big')) big(true);
     $('start').hidden = true; $('stage').hidden = false; started = true;
     if (navigator.wakeLock) {
       var awake = function () { if (!document.hidden) navigator.wakeLock.request('screen').catch(function () {}); };

@@ -40,6 +40,7 @@ button{cursor:pointer}
 #paste{padding-bottom:20px}
 #nowTitle{margin-top:12px;font-size:24px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
 #nowWho{color:#C3CBF2;margin:4px 0 16px}
+#stopMine{width:100%;margin-bottom:12px;background:#FF6B5A}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #vol{flex:1;height:44px;accent-color:#FFC93C}
 nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:1px solid #C5CCE8;padding-bottom:env(safe-area-inset-bottom)}

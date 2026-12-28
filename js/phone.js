@@ -133,6 +133,7 @@
     $('tabQueue').textContent = 'Queue (' + st.queue.length + ')';
     $('nowTitle').textContent = st.now ? st.now.title : 'No song playing';
     $('nowWho').textContent = st.now ? st.now.who + (st.now.no ? ', No. ' + st.now.no : '') : '';
+    $('stopMine').hidden = host || !st.now || st.now.cid !== cid;
     $('pause').textContent = st.paused ? 'Play' : 'Pause';
     if (Date.now() > volBusy && st.vol != null) $('vol').value = st.vol;
     var list = $('queueList'); list.textContent = '';
@@ -146,6 +147,7 @@
     if (!st.queue.length) list.appendChild(el('p', 'note', 'The queue is empty. Reserve a song!'));
   }
   ['restart', 'pause', 'skip'].forEach(function (a) { $(a).onclick = function () { send({ t: a }); }; });
+  $('stopMine').onclick = function () { if (st.now) send({ t: 'stop', q: st.now.q }); };
   var volTimer;
   $('vol').oninput = function () {
     volBusy = Date.now() + 1500; var v = +this.value;

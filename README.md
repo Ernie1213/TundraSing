@@ -29,6 +29,8 @@ Without a key, you can still reserve by pasting YouTube links. For search:
 - Open the TV page on one screen only.
 - The host PIN is in **Settings** on the TV. The host can pause, skip, change the volume and move songs.
 - On a laptop, type a song number and press **Enter** to reserve it.
+- **Full screen** shows a big video with the next singer in a bar below it.
+- **Stop song** on the TV goes to the next singer. Singers can also stop their own song on their phone.
 - The score is random, just for fun.
 - Some YouTube videos do not allow playing on other sites. The app skips them and tells everyone to pick another version.
 - Phones find the TV through the free public PeerJS service, so both need internet.
