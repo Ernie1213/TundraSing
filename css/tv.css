@@ -8,7 +8,10 @@ body{margin:0;background:#12183A;color:#F4F6FF;font-family:Figtree,sans-serif;he
 h1,h2,p{margin:0}
 .view{position:fixed;inset:0}
 .brand,.num{font-family:Bowlby,sans-serif;font-weight:400;color:#FFC93C}
-.brand{font-size:1.75rem}.brand.big{font-size:5rem}
+.brand{font-size:1.75rem}.brand.big{font-size:5rem;line-height:1}
+header .brand{display:flex;align-items:center;gap:.7rem}
+header .brand img{width:3.25rem;height:3.25rem}
+.logoBig{width:14rem;height:14rem}
 .btn{font:800 1.4rem Figtree,sans-serif;padding:.8rem 1.6rem;border:0;border-radius:.7rem;background:#FFC93C;color:#12183A;cursor:pointer}
 .btn.alt{background:#36407A;color:#fff;font-size:1.1rem}
 .small{font:700 1rem Figtree,sans-serif;background:#36407A;color:#fff;border:0;border-radius:.5rem;padding:.5rem .9rem;cursor:pointer}

@@ -17,7 +17,8 @@ button{cursor:pointer}
 .note{margin:6px 0 10px;color:#4A5380}
 .note a{color:#12183A;font-weight:800}
 
-#join{min-height:100vh;background:#12183A;color:#fff;padding:18vh 24px 24px;display:flex;flex-direction:column;gap:20px}
+#join{min-height:100vh;background:#12183A;color:#fff;padding:10vh 24px 24px;display:flex;flex-direction:column;gap:20px}
+.line h1{display:flex;align-items:center;gap:10px}
 #join h1{font-size:34px;margin-bottom:12px}
 #join label{display:flex;flex-direction:column;gap:6px;font-weight:700}
 #room{text-transform:uppercase;letter-spacing:.2em}
