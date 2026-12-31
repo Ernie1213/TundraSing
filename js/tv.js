@@ -330,6 +330,33 @@
     r.readAsText(f);
   };
 
+  /* ---------- private setup link: carries the key and PIN to another TV screen ----------
+     They sit after the # in the link, which browsers never send to the website. */
+  $('sLink').onclick = function () {
+    var k = clean($('sKey').value, 100), p = clean($('sPin').value, 8);
+    if (!k) return toast('Add the YouTube API key first');
+    if (p.length < 4) return toast('The PIN needs at least 4 characters');
+    var link = location.href.split(/[?#]/)[0] + '#setup=' + encodeURIComponent(JSON.stringify({ k: k, p: p }));
+    var ok = function () { toast('Setup link copied. Keep it private.'); };
+    var no = function () { prompt('Copy this link and keep it private:', link); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(ok, no); else no();
+  };
+  function readSetup() {
+    var m = /^#setup=(.+)$/.exec(location.hash); if (!m) return;
+    history.replaceState(null, '', location.pathname);   // take the key out of the address bar
+    try {
+      var d = JSON.parse(decodeURIComponent(m[1])), k = clean(d.k, 100), p = clean(d.p, 8);
+      if (!/^[\w-]{20,100}$/.test(k) || p.length < 4) throw 0;
+      if (key && (key !== k || pin !== p) && !confirm('Replace the YouTube key and PIN saved on this screen?')) return;
+      key = k; pin = p; cache = {};
+      store.set('key', key); store.set('pin', pin); store.set('seen', 1);
+      toast('Setup done. Press Start singing.');
+      if (started) changed();
+    } catch (e) { toast('That setup link is not complete. Copy it again.'); }
+  }
+  readSetup();
+  window.addEventListener('hashchange', readSetup);
+
   /* ---------- start ---------- */
   $('startBtn').onclick = function () {
     // The click is what lets the browser play sound.

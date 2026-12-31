@@ -23,6 +23,10 @@ Without a key, you can still reserve by pasting YouTube links. For search:
 
 **Never put the key in these files.** The repository is public. The key is stored only in the TV's browser.
 
+### Another computer or TV
+
+In **Settings**, click **Copy setup link**, then open that link once on the other screen. It saves the key and host PIN there. The key is inside the link, so keep it private and never post it.
+
 ## Good to know
 
 - The songbook is saved in the browser of the TV screen. Clearing browser data erases it, so use **Settings > Back up songbook** now and then.
